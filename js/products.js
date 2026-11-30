@@ -1,4 +1,4 @@
-const WHATSAPP_NUMERO = "221770000000";
+const WHATSAPP_NUMERO = "221771393642";
 
 const CATEGORIES = ["Homme", "Femme", "Cérémonie", "Enfant"];
 
