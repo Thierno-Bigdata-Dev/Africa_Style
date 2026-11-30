@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thierno-bigdata-dev.github.io/Africa_Style/sitemap.xml
