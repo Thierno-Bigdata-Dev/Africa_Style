@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fiche produit — Teranga Style, boutique de costumes africains.">
+  <title>Produit — Teranga Style</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">🚚 Livraison gratuite à partir de 50 000 FCFA — Dakar &amp; régions</div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="logo" href="index.html"><span class="motif"></span>Teranga <span class="accent">Style</span></a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html" class="actif">Boutique</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="bouton" href="boutique.html">Retour à la boutique</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="fiche" id="fiche"></div>
+    <div class="section-titre" style="margin-top:80px;">
+      <h2>Vous aimerez aussi</h2>
+    </div>
+    <div class="grille-produits" id="suggestions"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-contenu">
+      <div>
+        <h3>Teranga Style</h3>
+        <p style="font-size:0.93rem;opacity:0.85;">La boutique de costumes africains qui célèbre l'élégance ouest-africaine, du fil au fini.</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>📍 Sacré-Cœur 3, Dakar</li>
+          <li>📞 +221 77 000 00 00</li>
+          <li>✉️ bonjour@terangastyle.sn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bas">© 2026 Teranga Style — Tous droits réservés</div>
+  </footer>
+
+  <button class="panier-flottant" id="panier-flottant">🛒 Panier <span id="panier-compteur">0</span></button>
+  <div class="panier-liste" id="panier-liste">
+    <h3>Votre panier</h3>
+    <ul id="panier-liste-items"></ul>
+    <div class="total"><span>Total</span><span id="panier-total">0 FCFA</span></div>
+    <a class="bouton" style="display:block;text-align:center;" href="contact.html">Commander par WhatsApp</a>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/panier.js"></script>
+  <script>
+    const id = new URLSearchParams(window.location.search).get("id");
+    const produit = PRODUCTS.find((p) => p.id === id);
+    const fiche = document.getElementById("fiche");
+
+    if (!produit) {
+      fiche.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:60px 0;">
+          <h1>Produit introuvable</h1>
+          <p style="margin:16px 0 28px;">Ce costume n'est plus disponible ou le lien est incorrect.</p>
+          <a class="bouton" href="boutique.html">Retour à la boutique</a>
+        </div>`;
+    } else {
+      document.title = produit.nom + " — Teranga Style";
+      fiche.innerHTML = `
+        <div class="visuel"><img src="${produit.image}" alt="${produit.nom}"></div>
+        <div>
+          <span class="categorie" style="color:var(--vert);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:0.8rem;">${produit.categorie}</span>
+          <h1>${produit.nom}</h1>
+          <div class="prix">${fmtPrix(produit.prix)}${produit.ancienPrix ? ` <span style="font-size:1rem;color:var(--gris);text-decoration:line-through;font-weight:400;">${fmtPrix(produit.ancienPrix)}</span>` : ""}</div>
+          <p class="description">${produit.description}</p>
+          <ul class="details">${produit.details.map((d) => `<li>${d}</li>`).join("")}</ul>
+          <div class="quantite">
+            <button id="qte-moins" aria-label="Diminuer la quantité">−</button>
+            <span id="qte-valeur">1</span>
+            <button id="qte-plus" aria-label="Augmenter la quantité">+</button>
+          </div>
+          <button class="bouton" id="btn-ajouter">Ajouter au panier — ${fmtPrix(produit.prix)}</button>
+        </div>`;
+
+      let qte = 1;
+      const qteEl = document.getElementById("qte-valeur");
+      document.getElementById("qte-moins").addEventListener("click", () => { if (qte > 1) { qte--; qteEl.textContent = qte; } });
+      document.getElementById("qte-plus").addEventListener("click", () => { qte++; qteEl.textContent = qte; });
+      document.getElementById("btn-ajouter").addEventListener("click", () => {
+        ajouterAuPanier(produit.id, qte);
+        document.getElementById("panier-liste").classList.add("ouvert");
+      });
+
+      const autres = PRODUCTS.filter((p) => p.id !== produit.id && p.categorie === produit.categorie)
+        .concat(PRODUCTS.filter((p) => p.id !== produit.id && p.categorie !== produit.categorie))
+        .slice(0, 4);
+      document.getElementById("suggestions").innerHTML = autres.map((p) => `
+        <article class="carte">
+          <a class="visuel" href="produit.html?id=${p.id}">
+            <img src="${p.image}" alt="${p.nom}" loading="lazy">
+          </a>
+          <div class="contenu">
+            <span class="categorie">${p.categorie}</span>
+            <h3>${p.nom}</h3>
+            <div class="prix">${fmtPrix(p.prix)}</div>
+            <a class="lien-fiche" href="produit.html?id=${p.id}">Voir la fiche →</a>
+          </div>
+        </article>`).join("");
+    }
+
+    initPanierFlottant();
+  </script>
+</body>
+</html>

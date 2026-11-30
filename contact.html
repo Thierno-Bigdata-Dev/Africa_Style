@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez Teranga Style — commandes, mesures sur mesure, questions sur les livraisons de costumes africains.">
+  <title>Contact — Teranga Style</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">🚚 Livraison gratuite à partir de 50 000 FCFA — Dakar &amp; régions</div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="logo" href="index.html"><span class="motif"></span>Teranga <span class="accent">Style</span></a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html" class="actif">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="bouton" href="boutique.html">Acheter maintenant</a>
+    </div>
+  </header>
+
+  <section class="page-titre">
+    <h1>Contact &amp; Commandes</h1>
+    <p>Une question, une commande sur mesure ? Nous répondons en moins de 24 h.</p>
+  </section>
+
+  <section class="section">
+    <form class="formulaire" id="form-contact">
+      <div class="confirmation" id="confirmation">Merci ! Votre message a bien été envoyé. Nous vous répondons sous 24 h. ✨</div>
+      <div>
+        <label for="nom">Nom complet</label>
+        <input type="text" id="nom" name="nom" placeholder="Ex. Moussa Diop" required>
+      </div>
+      <div>
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+      </div>
+      <div>
+        <label for="sujet">Sujet</label>
+        <select id="sujet" name="sujet">
+          <option>Passer une commande</option>
+          <option>Commande sur mesure</option>
+          <option>Suivi de livraison</option>
+          <option>Échange ou retour</option>
+          <option>Autre demande</option>
+        </select>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Dites-nous tout : modèle, taille, ville de livraison…" required></textarea>
+      </div>
+      <button class="bouton" type="submit">Envoyer le message</button>
+    </form>
+
+    <div class="info-grid">
+      <div class="carte-info">
+        <h3>📍 Boutique</h3>
+        <p>Sacré-Cœur 3, villa n°42<br>Dakar, Sénégal<br>Lun–Sam, 9 h – 19 h</p>
+      </div>
+      <div class="carte-info">
+        <h3>📞 Téléphone / WhatsApp</h3>
+        <p>+221 77 000 00 00<br>Appels et messages WhatsApp</p>
+      </div>
+      <div class="carte-info">
+        <h3>✉️ E-mail</h3>
+        <p>bonjour@terangastyle.sn<br>commandes@terangastyle.sn</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-contenu">
+      <div>
+        <h3>Teranga Style</h3>
+        <p style="font-size:0.93rem;opacity:0.85;">La boutique de costumes africains qui célèbre l'élégance ouest-africaine, du fil au fini.</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>📍 Sacré-Cœur 3, Dakar</li>
+          <li>📞 +221 77 000 00 00</li>
+          <li>✉️ bonjour@terangastyle.sn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bas">© 2026 Teranga Style — Tous droits réservés</div>
+  </footer>
+
+  <script>
+    document.getElementById("form-contact").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("confirmation").classList.add("visible");
+      e.target.reset();
+      document.getElementById("confirmation").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  </script>
+</body>
+</html>

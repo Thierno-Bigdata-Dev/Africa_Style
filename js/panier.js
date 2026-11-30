@@ -1,0 +1,71 @@
+const fmtPrix = (n) => n.toLocaleString("fr-FR") + " FCFA";
+
+let panier = [];
+try {
+  panier = JSON.parse(localStorage.getItem("panier-teranga") || "[]");
+} catch (e) {
+  panier = [];
+}
+
+function sauverPanier() {
+  localStorage.setItem("panier-teranga", JSON.stringify(panier));
+  majPanierUI();
+}
+
+function ajouterAuPanier(id, quantite = 1) {
+  const existant = panier.find((l) => l.id === id);
+  if (existant) {
+    existant.qte += quantite;
+  } else {
+    panier.push({ id, qte: quantite });
+  }
+  sauverPanier();
+}
+
+function retirerDuPanier(id) {
+  panier = panier.filter((l) => l.id !== id);
+  sauverPanier();
+}
+
+function majPanierUI() {
+  const compteur = document.getElementById("panier-compteur");
+  if (compteur) {
+    const total = panier.reduce((s, l) => s + l.qte, 0);
+    compteur.textContent = total;
+  }
+  const liste = document.getElementById("panier-liste-items");
+  const totalEl = document.getElementById("panier-total");
+  if (!liste) return;
+
+  if (panier.length === 0) {
+    liste.innerHTML = '<li class="panier-vide">Votre panier est vide.</li>';
+    totalEl.textContent = "0 FCFA";
+    return;
+  }
+
+  let total = 0;
+  liste.innerHTML = "";
+  panier.forEach((l) => {
+    const p = PRODUCTS.find((x) => x.id === l.id);
+    if (!p) return;
+    total += p.prix * l.qte;
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${p.nom} × ${l.qte}</span><span>${fmtPrix(p.prix * l.qte)}</span>`;
+    const btn = document.createElement("button");
+    btn.className = "retirer";
+    btn.textContent = "×";
+    btn.setAttribute("aria-label", "Retirer " + p.nom);
+    btn.addEventListener("click", () => retirerDuPanier(p.id));
+    li.appendChild(btn);
+    liste.appendChild(li);
+  });
+  totalEl.textContent = fmtPrix(total);
+}
+
+function initPanierFlottant() {
+  const btn = document.getElementById("panier-flottant");
+  const liste = document.getElementById("panier-liste");
+  if (!btn || !liste) return;
+  btn.addEventListener("click", () => liste.classList.toggle("ouvert"));
+  majPanierUI();
+}

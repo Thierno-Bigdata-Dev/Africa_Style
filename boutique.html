@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catalogue Teranga Style : boubous, bazin, wax, kente, bogolan — costumes africains pour homme, femme, enfant et cérémonies.">
+  <title>Boutique — Teranga Style</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">🚚 Livraison gratuite à partir de 50 000 FCFA — Dakar &amp; régions</div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="logo" href="index.html"><span class="motif"></span>Teranga <span class="accent">Style</span></a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html" class="actif">Boutique</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="bouton" href="contact.html">Nous écrire</a>
+    </div>
+  </header>
+
+  <section class="page-titre">
+    <h1>La Boutique</h1>
+    <p>Chaque tenue est unique, cousue main par nos artisans. Choisissez la vôtre.</p>
+  </section>
+
+  <section class="section">
+    <div class="filtres" id="filtres"></div>
+    <div class="grille-produits" id="grille-produits"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-contenu">
+      <div>
+        <h3>Teranga Style</h3>
+        <p style="font-size:0.93rem;opacity:0.85;">La boutique de costumes africains qui célèbre l'élégance ouest-africaine, du fil au fini.</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>📍 Sacré-Cœur 3, Dakar</li>
+          <li>📞 +221 77 000 00 00</li>
+          <li>✉️ bonjour@terangastyle.sn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bas">© 2026 Teranga Style — Tous droits réservés</div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/panier.js"></script>
+  <script>
+    const categories = ["Tous", ...CATEGORIES];
+    const params = new URLSearchParams(window.location.search);
+    let catActive = categories.includes(params.get("cat")) ? params.get("cat") : "Tous";
+
+    const filtresEl = document.getElementById("filtres");
+    filtresEl.innerHTML = categories
+      .map((c) => `<button class="filtre${c === catActive ? " actif" : ""}" data-cat="${c}">${c}</button>`)
+      .join("");
+
+    filtresEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filtre");
+      if (!btn) return;
+      catActive = btn.dataset.cat;
+      document.querySelectorAll(".filtre").forEach((f) => f.classList.toggle("actif", f === btn));
+      afficher();
+    });
+
+    function afficher() {
+      const liste = catActive === "Tous" ? PRODUCTS : PRODUCTS.filter((p) => p.categorie === catActive);
+      document.getElementById("grille-produits").innerHTML = liste.map((p) => `
+        <article class="carte">
+          <a class="visuel" href="produit.html?id=${p.id}">
+            <img src="${p.image}" alt="${p.nom}" loading="lazy">
+            ${p.ancienPrix ? '<span class="badge">Promo</span>' : ""}
+          </a>
+          <div class="contenu">
+            <span class="categorie">${p.categorie}</span>
+            <h3>${p.nom}</h3>
+            <div class="prix">${fmtPrix(p.prix)}${p.ancienPrix ? `<span class="ancien">${fmtPrix(p.ancienPrix)}</span>` : ""}</div>
+            <a class="lien-fiche" href="produit.html?id=${p.id}">Voir la fiche →</a>
+          </div>
+        </article>`).join("");
+    }
+
+    afficher();
+    initPanierFlottant();
+  </script>
+</body>
+</html>
