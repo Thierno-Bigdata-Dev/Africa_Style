@@ -17,6 +17,7 @@ Site vitrine e-commerce (statique) pour la vente de costumes africains : boubous
 - Catalogue de 12 produits défini dans `js/products.js` (nom, catégorie, prix en FCFA, promotion, détails)
 - Filtres par catégorie avec support du paramètre d'URL `?cat=Homme`
 - Panier persistant (localStorage) avec compteur flottant et total
+- Commande WhatsApp : le panier génère un message pré-rempli (articles + total) envoyé au numéro de la boutique (`WHATSAPP_NUMERO` dans `js/products.js`), bouton WhatsApp flottant sur toutes les pages et commande directe depuis chaque fiche produit
 - 100 % HTML/CSS/JS sans dépendance ni build, hébergeable partout (GitHub Pages, Netlify, nginx…)
 
 ## Structure

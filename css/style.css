@@ -561,6 +561,26 @@ footer a:hover { color: var(--or-clair); }
   opacity: 0.8;
 }
 
+.whatsapp-flottant {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  z-index: 200;
+  transition: transform 0.2s;
+}
+
+.whatsapp-flottant:hover { transform: scale(1.08); }
+
+.whatsapp-flottant svg { width: 30px; height: 30px; fill: #ffffff; }
+
 @media (max-width: 860px) {
   .fiche, .a-propos { grid-template-columns: 1fr; }
   .hero { padding: 80px 20px 90px; }

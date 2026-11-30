@@ -62,10 +62,37 @@ function majPanierUI() {
   totalEl.textContent = fmtPrix(total);
 }
 
+function commanderWhatsApp() {
+  if (panier.length === 0) return;
+  let total = 0;
+  const lignes = panier.map((l) => {
+    const p = PRODUCTS.find((x) => x.id === l.id);
+    if (!p) return null;
+    total += p.prix * l.qte;
+    return `• ${p.nom} × ${l.qte} — ${fmtPrix(p.prix * l.qte)}`;
+  }).filter(Boolean);
+  const message = `Bonjour Teranga Style ! Je souhaite commander :\n${lignes.join("\n")}\n\nTotal : ${fmtPrix(total)}\n\nMerci de me confirmer la disponibilité et la livraison.`;
+  window.open("https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(message), "_blank");
+}
+
+function commanderProduitWhatsApp(produit, quantite) {
+  const message = `Bonjour Teranga Style ! Je souhaite commander :\n• ${produit.nom} × ${quantite} — ${fmtPrix(produit.prix * quantite)}\n\nMerci de me confirmer la disponibilité et la livraison.`;
+  window.open("https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(message), "_blank");
+}
+
+function initWhatsApp() {
+  document.querySelectorAll(".whatsapp-flottant").forEach((a) => {
+    a.href = "https://wa.me/" + WHATSAPP_NUMERO;
+  });
+  const btnPanier = document.getElementById("btn-commander-whatsapp");
+  if (btnPanier) btnPanier.addEventListener("click", commanderWhatsApp);
+}
+
 function initPanierFlottant() {
   const btn = document.getElementById("panier-flottant");
   const liste = document.getElementById("panier-liste");
   if (!btn || !liste) return;
   btn.addEventListener("click", () => liste.classList.toggle("ouvert"));
   majPanierUI();
+  initWhatsApp();
 }

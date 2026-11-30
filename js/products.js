@@ -1,3 +1,5 @@
+const WHATSAPP_NUMERO = "221770000000";
+
 const CATEGORIES = ["Homme", "Femme", "Cérémonie", "Enfant"];
 
 const PRODUCTS = [
